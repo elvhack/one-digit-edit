@@ -1,0 +1,12 @@
+---
+description: Accès local à l’historique PostgreSQL
+globs:
+  - "db/**/*.sql"
+  - "src/lib/server/**/*.ts"
+  - "src/app/api/**/*.ts"
+alwaysApply: false
+---
+
+- Réserver `/api/snapshots` au mode local explicite `ONE_DIGIT_MODE=postgres`. Le serveur détermine le profil et l’espace de travail.
+- Utiliser le rôle restreint et l’identité de transaction pour toutes les opérations sur l’historique, y compris les suppressions.
+- Vérifier les droits de lecture et d’écriture avec deux comptes du même espace. Chaque historique reste privé.

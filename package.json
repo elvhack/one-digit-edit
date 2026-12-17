@@ -1,24 +1,45 @@
 {
   "name": "one-digit-edit",
   "private": true,
+  "appType": "portfolio",
   "type": "module",
-  "engines": { "node": ">=22.14" },
+  "engines": {
+    "node": ">=22.14"
+  },
   "scripts": {
-    "dev": "vite",
+    "dev": "next dev --hostname 127.0.0.1",
+    "dev:local": "node scripts/local.mjs",
+    "db:init": "node --experimental-strip-types db/init.ts",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write \"{src,db,scripts,test,e2e}/**/*.{ts,tsx,mjs,json}\" \"*.{ts,mjs}\"",
+    "format:check": "prettier --check \"{src,db,scripts,test,e2e}/**/*.{ts,tsx,mjs,json}\" \"*.{ts,mjs}\"",
+    "check-types": "next typegen && tsc --noEmit",
     "test": "node --experimental-strip-types --test test/*.test.mjs",
-    "build": "tsc --noEmit && vite build",
-    "check": "npm test && npm run build"
+    "test:postgres": "node scripts/local.mjs --test",
+    "test:e2e": "node scripts/local.mjs --e2e",
+    "build": "next build",
+    "build:offline": "node scripts/build-offline.mjs",
+    "start": "next start --hostname 127.0.0.1",
+    "check": "npm run format:check && npm run lint && npm run check-types && npm test && npm run build && npm run build:offline"
   },
   "dependencies": {
+    "next": "16.5.3",
+    "pg": "8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.6.3",
+    "@playwright/test": "1.66.0",
     "@types/node": "22.20.8",
+    "@types/pg": "^8.15.6",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "typescript": "5.9.3",
-    "vite": "7.3.8"
+    "embedded-postgres": "18.7.0-beta.19",
+    "esbuild": "^0.27.4",
+    "eslint": "^9.39.1",
+    "eslint-config-next": "16.5.3",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3"
   }
 }

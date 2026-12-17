@@ -1,6 +1,18 @@
 -- Install as the migration owner. Only a trusted backend may assume this role
 -- and set app.user_id from a verified identity, locally to one transaction.
-CREATE ROLE manuscript_app NOLOGIN NOBYPASSRLS;
+-- Roles are shared by all databases in the cluster.
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'manuscript_app') THEN
+    CREATE ROLE manuscript_app NOLOGIN NOBYPASSRLS;
+  ELSIF EXISTS (
+    SELECT FROM pg_roles
+    WHERE rolname = 'manuscript_app' AND (rolsuper OR rolbypassrls OR rolcanlogin)
+  ) THEN
+    RAISE EXCEPTION 'Expected an unprivileged manuscript_app role';
+  END IF;
+END
+$$;
 CREATE SCHEMA editorial;
 GRANT USAGE ON SCHEMA editorial TO manuscript_app;
 

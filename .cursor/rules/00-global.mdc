@@ -1,0 +1,11 @@
+---
+description: Organisation de l’application et choix du mode de stockage
+globs: []
+alwaysApply: true
+---
+
+Suivre les conventions et les guides de `AGENTS.md`.
+
+- Utiliser le même éditeur pour chaque mode. Partager les types et la validation entre les adaptateurs.
+- Garder `/demo` sur le stockage du navigateur, même quand `/` utilise PostgreSQL.
+- Vérifier qu’une modification des imports du client reste compatible avec `npm run build:offline`.

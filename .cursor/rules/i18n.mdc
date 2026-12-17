@@ -1,0 +1,12 @@
+---
+description: Textes et dates de l’éditeur bilingue
+globs:
+  - "src/**/*.tsx"
+  - "src/**/*.ts"
+  - "src/i18n/*.json"
+alwaysApply: false
+---
+
+- Définir les mêmes clés et variables dans `src/i18n/en.json` et `src/i18n/fr.json`. Inclure erreurs, textes accessibles, confirmations et métadonnées.
+- Traduire une phrase entière. Interpoler les données de l’histoire au rendu pour laisser chaque langue choisir l’ordre des mots.
+- Conserver les noms saisis tels quels. Stocker les valeurs métier indépendamment de la langue.
